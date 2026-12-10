@@ -228,6 +228,13 @@ body {
 .prose-card table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .92em; overflow-x: auto; display: block; }
 .prose-card th, .prose-card td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
 .prose-card th { background: var(--surface-2); font-weight: 700; }
+.prose-card blockquote.callout {
+  margin: 16px 0 18px; padding: 13px 17px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 10px;
+  font-size: .95em; line-height: 1.55;
+}
+.prose-card blockquote.callout p:last-child { margin-bottom: 0; }
 
 /* Archive Photos & Inline SVG Diagrams */
 .archive-fig {
@@ -306,6 +313,20 @@ body {
 .exam-mode-bar { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:18px; }
 .exam-mode-bar .exam-mode-btn { flex:0 1 auto; min-width:190px; }
 @media (max-width:580px) { .exam-mode-bar .exam-mode-btn { flex:1 1 100%; } }
+#app > .exam-mode-bar {
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.prose-card .exam-mode-bar {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 14px;
+}
 .exam-mode-btn {
   border:1.5px solid var(--border); background:var(--surface); color:var(--text-muted);
   font-family:inherit; font-size:13.5px; font-weight:800; padding:12px 14px; border-radius:12px;
@@ -1159,7 +1180,7 @@ html[data-theme="dark"] .topbar .pill-btn:hover {
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(10, 18, 34, 0.72) 0%, rgba(16, 29, 50, 0.80) 55%, rgba(8, 14, 28, 0.92) 100%),
-    url('images/hero_sunking_banner.jpg') center 34% / cover no-repeat !important;
+    url('images/hero_sunking_banner.jpg?v=2') center 45% / cover no-repeat !important;
   border: 1px solid rgba(200, 164, 92, 0.50);
   border-radius: 18px;
   padding: 46px 34px 40px;
@@ -3132,8 +3153,9 @@ function renderGlossary() {
         <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text-muted);"> Tap card to flip back to term</div>
       </div>`);
 
-    document.getElementById('app').innerHTML = modeBar + `
+    document.getElementById('app').innerHTML = `
       <div class="prose-card" id="ttsTarget">
+        ${modeBar}
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h1 style="margin:0 0 4px;font-size:1.45em;"> Subject Vocabulary Flashcards</h1>
@@ -3158,8 +3180,9 @@ function renderGlossary() {
     return;
   }
 
-  document.getElementById('app').innerHTML = modeBar + `
+  document.getElementById('app').innerHTML = `
     <div class="prose-card" id="ttsTarget">
+      ${modeBar}
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <div>
           <h1 style="margin:0 0 4px;font-size:1.5em;"> Subject-Specific Glossary</h1>
