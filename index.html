@@ -348,6 +348,26 @@ body {
 .lightbox-inner { max-width: 1120px; width: 100%; text-align: center; color: #f8fafc; position: relative; }
 .lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
 .lightbox-cap { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #e2e8f0; }
+.lightbox-inner.has-art-card img { max-height: 64vh; }
+.lb-art-card {
+  max-width: 740px; margin: 12px auto 0; text-align: left; cursor: default;
+  background: rgba(14, 19, 30, 0.94); border: 1px solid rgba(200, 164, 92, 0.48);
+  border-radius: 12px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.lb-art-kicker {
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+  color: #e3c47e; margin-bottom: 4px;
+}
+.lb-art-title {
+  font-family: var(--font-display, Georgia, serif); font-size: 18px; font-weight: 700;
+  color: #ffffff; line-height: 1.25; margin-bottom: 4px;
+}
+.lb-art-artist {
+  font-size: 13px; font-weight: 600; color: #f3d999; margin-bottom: 7px;
+}
+.lb-art-desc {
+  font-size: 13.5px; line-height: 1.5; color: #e2e8f0; margin: 0;
+}
 .svg-diagram, .flow-box, .econ-svg-box { position: relative; touch-action: manipulation; }
 .diag-zoom-btn {
   position: absolute; top: 8px; right: 8px; z-index: 4;
@@ -2771,14 +2791,38 @@ function closeLightbox() {
   const dw = document.getElementById('lbDiagWrap');
   if (dw) { dw.classList.remove('show'); dw.innerHTML = ''; }
 }
-function openLightbox(src, cap) {
+function openLightbox(src, cap, artMeta) {
   const img = document.getElementById('lbImg');
   const dw = document.getElementById('lbDiagWrap');
+  const capEl = document.getElementById('lbCap');
+  const inner = document.querySelector('#lightbox .lightbox-inner');
   if (dw) { dw.classList.remove('show'); dw.innerHTML = ''; }
   if (img) { img.style.display = ''; img.src = src; }
-  document.getElementById('lbCap').textContent = cap || '';
+  if (inner) inner.classList.toggle('has-art-card', !!artMeta);
+  if (capEl) {
+    if (artMeta && (artMeta.title || artMeta.artist || artMeta.desc)) {
+      capEl.innerHTML = `<div class="lb-art-card" onclick="event.stopPropagation()">
+        ${artMeta.rankLabel ? `<div class="lb-art-kicker">${escHtml(artMeta.rankLabel)}</div>` : ''}
+        <div class="lb-art-title">${escHtml(artMeta.title || '')}</div>
+        ${artMeta.artist ? `<div class="lb-art-artist">Artist: ${escHtml(artMeta.artist)}</div>` : ''}
+        ${artMeta.desc ? `<p class="lb-art-desc">${escHtml(artMeta.desc)}</p>` : ''}
+      </div>`;
+    } else {
+      capEl.textContent = cap || '';
+    }
+  }
   document.getElementById('lightbox').classList.add('open');
 }
+window.openRankLightbox = function(idx) {
+  const item = (window._fshRankArtItems || [])[idx];
+  if (!item) return;
+  openLightbox(item.src, '', {
+    rankLabel: item.rankLabel || `Rank ${idx + 1}/16`,
+    title: item.title || '',
+    artist: item.artist || '',
+    desc: item.desc || ''
+  });
+};
 function openDiagramLightbox(el) {
   if (!el) return;
   const img = document.getElementById('lbImg');
@@ -5181,6 +5225,7 @@ function renderProgress() {
                 <span style="font-size:11px;font-weight:800;color:${i<=g.rankIdx?'#059669':'var(--text-muted)'};">${tag}</span>
               </div>
               <div style="font-size:12px;color:var(--text-muted);">${r.desc}</div>
+              ${(i <= g.rankIdx && r.artMeta) ? `<div style="margin-top:6px;"><button type="button" class="pill-btn" style="font-size:11px;padding:3px 9px;" onclick="openRankLightbox(${i})">View artwork details →</button></div>` : ''}
             </div>`;
         }).join('')}
       </div>
@@ -6685,22 +6730,38 @@ function selectSunKingPeriod(periodId) {
 /* 3. 16 Bourbon Court & Grand Siècle Archival Ranks (Option B Paper-Fade Banner) */
 function getSunKingRankMedia() {
   const base = [
-    { src: 'images/ranks/rank01_peasant.jpg',       pos: 'center 34%', tx: 0,  ty: 0, sc: 1.03, desc: 'Sharecropper cultivating small rural strips under the burden of taille, gabelle, and tithe.' },
-    { src: 'images/ranks/rank02_artisan.jpg',       shift: true, left: 16, pos: '0% 24%', sc: 1.15, desc: 'Independent artisan working within a Colbert-regulated urban guild or provincial craft.' },
-    { src: 'images/ranks/rank03_musketeer.jpg',     shift: true, left: 14, pos: '0% 28%', sc: 1.12, desc: 'Soldier of the royal Maison du Roi defending Bourbon authority on frontier campaigns.' },
-    { src: 'images/ranks/rank04_bourgeois.jpg',     pos: 'center 26%', tx: 0,  ty: 0, sc: 1.04, desc: 'Bourgeois port merchant expanding French commerce under mercantilist tariffs and companies.' },
-    { src: 'images/ranks/rank05_fermier.jpg',       shift: true, left: 16, pos: '0% 28%', sc: 1.12, desc: 'Fermier général managing royal indirect tax farms, aides, and salt revenues.' },
-    { src: 'images/ranks/rank06_cure.jpg',          pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Parish curé upholding Catholic orthodoxy and parish loyalty across rural France.' },
-    { src: 'images/ranks/rank07_academie.jpg',      shift: true, left: 16, pos: '0% 24%', sc: 1.15, desc: 'Member of the Académie Française projecting royal gloire through letters and patronage.' },
-    { src: 'images/ranks/rank08_parlementaire.jpg', pos: 'center 24%', tx: 0,  ty: 0, sc: 1.04, desc: 'Robe magistrate registering royal edicts in the sovereign Parlements of the realm.' },
-    { src: 'images/ranks/rank09_intendant.jpg',     shift: true, left: 14, pos: '0% 24%', sc: 1.14, desc: 'Direct royal commissioner enforcing taxation, justice, and grain policing in a généralité.' },
-    { src: 'images/ranks/rank10_envoy.jpg',         pos: 'center 24%', tx: 0,  ty: 0, sc: 1.05, desc: 'Royal envoy negotiating European settlements from the Pyrenees and Nijmegen to Utrecht.' },
-    { src: 'images/ranks/rank11_duke.jpg',          pos: 'center 30%', tx: 0,  ty: 0, sc: 1.03, desc: 'Duke and Peer of France holding highest ceremonial precedence at the Court of Versailles.' },
-    { src: 'images/ranks/rank12_cardinal.jpg',      shift: true, left: 16, pos: '0% 24%', sc: 1.14, desc: 'Prince of the Church advising the Crown on Gallican liberties, Jansenism, and European diplomacy.' },
-    { src: 'images/ranks/rank13_marshal.jpg',       pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Marshal of France commanding royal armies across Flanders, the Palatinate, and Spain.' },
-    { src: 'images/ranks/rank14_controller.jpg',    shift: true, left: 14, pos: '0% 22%', sc: 1.14, desc: 'Contrôleur Général directing royal finance, mercantilist trade, and wartime credit.' },
-    { src: 'images/ranks/rank15_minister.jpg',      pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Principal minister of the Conseil d’en haut shaping domestic governance and foreign strategy.' },
-    { src: 'images/ranks/rank16_sunking.jpg',       pos: 'center 20%', tx: 0,  ty: 0, sc: 1.04, desc: 'Supreme absolute monarch presiding at the summit of Versailles and European diplomacy.' }
+    { src: 'images/ranks/rank01_peasant.jpg',       pos: 'center 34%', tx: 0,  ty: 0, sc: 1.03, desc: 'Sharecropper cultivating small rural strips under the burden of taille, gabelle, and tithe.',
+      art: { title: 'Peasant Family in an Interior (c. 1642, Musée du Louvre)', artist: 'Louis Le Nain (Oil on canvas)', desc: 'Celebrated French genre painting capturing quiet rural endurance amid heavy taille, salt-tax (gabelle), and tithe burdens during Louis XIV’s childhood.' } },
+    { src: 'images/ranks/rank02_artisan.jpg',       shift: true, left: 16, pos: '0% 24%', sc: 1.15, desc: 'Independent artisan working within a Colbert-regulated urban guild or provincial craft.',
+      art: { title: 'Le Noble Peintre (The Painter in His Studio, 1642, NGA)', artist: 'Abraham Bosse (Etching)', desc: 'Seventeenth-century Parisian studio etching depicting guild craftsmanship, apprentices, and noble patronage before Colbert’s state manufactures.' } },
+    { src: 'images/ranks/rank03_musketeer.jpg',     shift: true, left: 14, pos: '0% 28%', sc: 1.12, desc: 'Soldier of the royal Maison du Roi defending Bourbon authority on frontier campaigns.',
+      art: { title: 'Garde du Corps et Mousquetaire du Roi (17th-century Print)', artist: 'French Military Engraver (Etching)', desc: 'Shows mounted cavalry of the elite royal household guard (Maison du Roi), recruited largely from ambitious provincial nobility to serve at Court and on campaign.' } },
+    { src: 'images/ranks/rank04_bourgeois.jpg',     pos: 'center 26%', tx: 0,  ty: 0, sc: 1.04, desc: 'Bourgeois port merchant expanding French commerce under mercantilist tariffs and companies.',
+      art: { title: 'Les Vierges Sages (The Wise Virgins, c. 1635, NGA)', artist: 'Abraham Bosse (Etching)', desc: 'Parisian domestic etching portraying an affluent urban household around the hearth, capturing the prosperous merchant and office-holding bourgeoisie.' } },
+    { src: 'images/ranks/rank05_fermier.jpg',       shift: true, left: 16, pos: '0% 28%', sc: 1.12, desc: 'Fermier général managing royal indirect tax farms, aides, and salt revenues.',
+      art: { title: 'Portrait of Samuel Bernard (1726, Château de Versailles)', artist: 'Hyacinthe Rigaud (Oil on canvas)', desc: 'Grand baroque portrait of Louis XIV’s wealthiest financier and tax-farm banker, whose vast credit sustained royal armies during the War of the Spanish Succession.' } },
+    { src: 'images/ranks/rank06_cure.jpg',          pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Parish curé upholding Catholic orthodoxy and parish loyalty across rural France.',
+      art: { title: 'Portrait of Saint Vincent de Paul (1581–1660, Musée Carnavalet)', artist: 'Anonymous 17th-century French School (Oil on canvas)', desc: 'Founder of the Congregation of the Mission and champion of parish charity, symbolising French Counter-Reformation Catholic reform.' } },
+    { src: 'images/ranks/rank07_academie.jpg',      shift: true, left: 16, pos: '0% 24%', sc: 1.15, desc: 'Member of the Académie Française projecting royal gloire through letters and patronage.',
+      art: { title: 'Portrait of Charles Le Brun (Engraving after Largillière)', artist: 'After Nicolas de Largillière (Engraving)', desc: 'Louis XIV’s Premier Peintre du Roi and director of the Académie Royale, who orchestrated the visual propaganda of Versailles and the Hall of Mirrors.' } },
+    { src: 'images/ranks/rank08_parlementaire.jpg', pos: 'center 24%', tx: 0,  ty: 0, sc: 1.04, desc: 'Robe magistrate registering royal edicts in the sovereign Parlements of the realm.',
+      art: { title: 'Portrait of Mathieu Molé (17th-century, Château de Beauregard)', artist: 'French School (Oil on panel)', desc: 'First President of the Parlement of Paris in scarlet magistrate’s ermine, who defended parliamentary remonstrances during the Fronde before Louis XIV curbed their power in 1673.' } },
+    { src: 'images/ranks/rank09_intendant.jpg',     shift: true, left: 14, pos: '0% 24%', sc: 1.14, desc: 'Direct royal commissioner enforcing taxation, justice, and grain policing in a généralité.',
+      art: { title: 'Portrait of Nicolas Fouquet (Château de Vaux-le-Vicomte)', artist: 'Charles Le Brun (Oil on canvas)', desc: 'Ambitious Surintendant des Finances whose lavish 1661 fête at Vaux-le-Vicomte triggered his dramatic arrest as Louis XIV replaced ministerial rivals with loyal commissioners.' } },
+    { src: 'images/ranks/rank10_envoy.jpg',         pos: 'center 24%', tx: 0,  ty: 0, sc: 1.05, desc: 'Royal envoy negotiating European settlements from the Pyrenees and Nijmegen to Utrecht.',
+      art: { title: 'Portrait of Hugues de Lionne, Marquis de Fresnes (17th century)', artist: 'French Portrait Engraver (Engraving)', desc: 'Skilled Secretary of State for Foreign Affairs who engineered the Peace of the Pyrenees (1659) and Louis XIV’s early coalition diplomacy.' } },
+    { src: 'images/ranks/rank11_duke.jpg',          pos: 'center 30%', tx: 0,  ty: 0, sc: 1.03, desc: 'Duke and Peer of France holding highest ceremonial precedence at the Court of Versailles.',
+      art: { title: 'Louis de Rouvroy, Duc de Saint-Simon', artist: 'After Charles André van Loo (Engraving)', desc: 'Peer of France and sharp-eyed chronicler of Versailles etiquette, whose Memoirs expose how Louis XIV domesticated proud high nobles through court precedence.' } },
+    { src: 'images/ranks/rank12_cardinal.jpg',      shift: true, left: 16, pos: '0% 24%', sc: 1.14, desc: 'Prince of the Church advising the Crown on Gallican liberties, Jansenism, and European diplomacy.',
+      art: { title: 'Portrait of Cardinal Jules Mazarin (1656, Met)', artist: 'Robert Nanteuil after Pierre Mignard (Engraving)', desc: 'Italian-born First Minister who outlasted the Fronde alongside Anne of Austria and schooled the young Louis XIV in statecraft until 1661.' } },
+    { src: 'images/ranks/rank13_marshal.jpg',       pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Marshal of France commanding royal armies across Flanders, the Palatinate, and Spain.',
+      art: { title: 'Henri de La Tour d’Auvergne, Vicomte de Turenne', artist: 'Antoine de Marcenay de Ghuy after Philippe de Champaigne (Etching)', desc: 'France’s foremost Marshal framed by military trophies; having defeated Condé in the Fronde, Turenne pioneered mobile logistics in Louis XIV’s early frontier wars.' } },
+    { src: 'images/ranks/rank14_controller.jpg',    shift: true, left: 14, pos: '0% 22%', sc: 1.14, desc: 'Contrôleur Général directing royal finance, mercantilist trade, and wartime credit.',
+      art: { title: 'Portrait of Jean-Baptiste Colbert (1666, Château de Versailles)', artist: 'Philippe de Champaigne (Oil on canvas)', desc: 'Holding royal state dispatches in austere black robes, Louis XIV’s Contrôleur Général rebuilt finances through mercantilism, chartered trading companies, and naval expansion.' } },
+    { src: 'images/ranks/rank15_minister.jpg',      pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Principal minister of the Conseil d’en haut shaping domestic governance and foreign strategy.',
+      art: { title: 'François-Michel Le Tellier, Marquis de Louvois', artist: 'Attributed to 17th-century French School (Oil on canvas)', desc: 'Formidable War Minister in the Conseil d’en haut whose standing army reforms, aggressive "Réunions", and fortification network shaped Europe’s Balance of Power.' } },
+    { src: 'images/ranks/rank16_sunking.jpg',       pos: 'center 20%', tx: 0,  ty: 0, sc: 1.04, desc: 'Supreme absolute monarch presiding at the summit of Versailles and European diplomacy.',
+      art: { title: 'Louis XIV as Apollo in the Ballet Royal de la Nuit (1653)', artist: 'Henri de Gissey (Pen, ink & gold-painted costume study)', desc: 'Fourteen-year-old Louis XIV depicted as the Rising Sun after the triumph over the Fronde, inaugurating the solar iconography of the Roi-Soleil.' } }
   ];
   const credits = (typeof APP_DATA !== 'undefined' && Array.isArray(APP_DATA.rankCredits)) ? APP_DATA.rankCredits : [];
   return base.map((item, i) => {
@@ -6716,8 +6777,14 @@ function getSunKingRankMedia() {
       if (mediaList[i]) {
         r.desc = mediaList[i].desc;
         r.img = mediaList[i].src;
+        r.artMeta = mediaList[i].art || null;
       }
     });
+    window._fshRankArtItems = mediaList.map((m, i) => ({
+      src: m.src,
+      rankLabel: GERMAN_RANKS[i] ? `Rank ${i + 1}/16 · ${GERMAN_RANKS[i].title}` : `Rank ${i + 1}/16`,
+      ...(m.art || {})
+    }));
   }
 })();
 
@@ -6732,7 +6799,6 @@ renderDashRankBanner = function() {
     ? `Next Promotion: <strong>${g.nextRank.title}</strong> (${g.xpToNext} XP to go)`
     : `<strong>Maximum Rank Achieved</strong> &mdash; summit of the Bourbon Court at Versailles.`;
 
-  const safeTitle = (r.title || '').replace(/'/g, "\\'");
   const shiftCls = media.shift ? ' fsh-shift-mode' : '';
   const fOff = (media.left || 0) + (media.fadeExtra || 4);
   const wrapStyle = media.shift
@@ -6744,7 +6810,7 @@ renderDashRankBanner = function() {
 
   return `
     <div class="gm-banner fsh-rank-banner" data-rank-idx="${displayIdx}">
-      <div class="fsh-rank-art-wrap" style="${wrapStyle}" title="Click to inspect full artwork" onclick="openLightbox('${media.src}', 'Rank ${displayIdx + 1}/16: ${safeTitle} — ${media.desc.replace(/'/g, "\\'")}')">
+      <div class="fsh-rank-art-wrap" style="${wrapStyle}" title="Click to inspect artwork & historical details" onclick="openRankLightbox(${displayIdx})">
         <img class="fsh-rank-art${shiftCls}" src="${media.src}" alt="Rank ${displayIdx + 1}: ${r.title}" style="${imgStyle}">
       </div>
       <div class="fsh-rank-body">
