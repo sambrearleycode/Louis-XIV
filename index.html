@@ -3512,6 +3512,32 @@ function togglePqMastered(id) {
   state.pqMastered[id] = !state.pqMastered[id];
   save(); renderExams(pqState.filterYr);
 }
+function openPastQuestionCard(pqId) {
+  const all = APP_DATA.pastQuestionCards || [];
+  const idx = all.findIndex(c => c.id === pqId);
+  if (idx < 0) return;
+  pqState.mode = 'flashcards';
+  pqState.filterYr = 'ALL';
+  pqState.order = null;
+  pqState.idx = idx;
+  pqState.flipped = false;
+  openView('exams');
+}
+function openPastQuestionDraft(pqId) {
+  const cards = APP_DATA.pastQuestionCards || [];
+  const card = cards.find(c => c.id === pqId);
+  if (!card) return;
+  const qs = APP_DATA.pastQuestions || [];
+  let qIdx = qs.findIndex(q => q.year === card.year && q.q === card.q);
+  if (qIdx < 0) qIdx = cards.findIndex(c => c.id === pqId);
+  if (qIdx < 0) return;
+  document.getElementById('app').classList.remove('wide-view');
+  currentView = { type: 'exams' };
+  document.getElementById('sidebar').classList.remove('open');
+  renderNav();
+  draftSecBInStudio(qIdx);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 /* Glossary & Subject Vocabulary Flashcards */
 let glState = { mode: 'browse', theme: 'ALL', search: '', idx: 0, flipped: false, order: null };
