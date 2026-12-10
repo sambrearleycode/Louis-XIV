@@ -5431,22 +5431,22 @@ const TUDOR_RANKS = [
 ];
 
 const GERMAN_RANKS = [
-  { xp: 0,    icon: '', title: 'Peasant Métayer', desc: 'Sharecropper cultivating small rural strips under the burden of taille, gabelle, and tithe.' },
-  { xp: 100,  icon: '', title: 'Village Laboureur', desc: 'Independent peasant smallholder managing plough-teams and parish grain dues.' },
-  { xp: 220,  icon: '', title: 'Guild Apprentice', desc: 'Urban artisan training inside a Colbert-regulated guild or royal manufacture.' },
-  { xp: 360,  icon: '', title: 'Bourgeois Merchant', desc: 'Prosperous town trader expanding French commerce under mercantilist tariffs and companies.' },
-  { xp: 520,  icon: '', title: 'Tax Collector (Receveur)', desc: 'Local fiscal officer gathering royal taille and indirect ferme générale levies.' },
-  { xp: 700,  icon: '', title: 'Royal Guard Musketeer', desc: 'Elite soldier of the Maison du Roi defending royal authority on frontier campaigns.' },
+  { xp: 0,    icon: '', title: 'Peasant Sharecropper', desc: 'Sharecropper cultivating small rural strips under the burden of taille, gabelle, and church tithe.' },
+  { xp: 100,  icon: '', title: 'Village Smallholder', desc: 'Independent peasant smallholder managing plough-teams and parish grain dues.' },
+  { xp: 220,  icon: '', title: 'Guild Apprentice', desc: 'Urban artisan training inside a Colbert-regulated guild or royal manufactory.' },
+  { xp: 360,  icon: '', title: 'Bourgeois Merchant', desc: 'Prosperous town trader expanding French commerce under mercantilist tariffs and trading companies.' },
+  { xp: 520,  icon: '', title: 'Royal Tax Collector', desc: 'Local fiscal officer gathering royal taille and indirect General Tax Farm levies.' },
+  { xp: 700,  icon: '', title: 'Royal Guard Musketeer', desc: 'Elite soldier of the Royal Household Guard defending royal authority on frontier campaigns.' },
   { xp: 900,  icon: '', title: 'Jansenist Scholar', desc: 'Port-Royal theologian debating divine grace, Gallican liberties, and papal bulls.' },
-  { xp: 1120, icon: '', title: 'Parlement Conseiller', desc: 'Robe magistrate registering royal edicts in the sovereign Parlements of the realm.' },
+  { xp: 1120, icon: '', title: 'Parlement Magistrate', desc: 'Magistrate of the robe registering royal edicts in the sovereign Parlements of the realm.' },
   { xp: 1360, icon: '', title: 'Provincial Intendant', desc: 'Direct royal commissioner enforcing taxation, justice, and grain policing in a généralité.' },
-  { xp: 1620, icon: '', title: 'Versailles Courtier', desc: 'Noble attending the royal lever and coucher at Versailles to secure pensions and favour.' },
+  { xp: 1620, icon: '', title: 'Versailles Courtier', desc: 'Noble attending royal court ceremonies at Versailles to secure pensions and favour.' },
   { xp: 1900, icon: '', title: 'Vauban Engineer', desc: 'Master fortification architect strengthening the pré carré frontier belt of star-fortresses.' },
   { xp: 2200, icon: '', title: 'Royal Ambassador', desc: 'High envoy negotiating European settlements from the Pyrenees and Nijmegen to Utrecht.' },
   { xp: 2500, icon: '', title: 'Marshal of France', desc: 'Senior military commander leading royal armies across Flanders, the Palatinate, and Spain.' },
-  { xp: 2800, icon: '', title: 'Duke and Peer (Duc et Pair)', desc: 'Grandee of the realm holding highest ceremonial precedence at the Court of Versailles.' },
-  { xp: 3100, icon: '', title: 'Controller-General of Finances', desc: 'Principal minister directing royal revenue, mercantilist trade, and war finance.' },
-  { xp: 3450, icon: '', title: 'Grand Roi Soleil', desc: 'Supreme absolute monarch presiding at the summit of Versailles and European diplomacy.' }
+  { xp: 2800, icon: '', title: 'Duke and Peer', desc: 'Great noble holding the highest ceremonial precedence at the Court of Versailles.' },
+  { xp: 3100, icon: '', title: 'Controller-General of Finances', desc: 'Senior minister directing royal revenue, mercantilist trade, and war finance.' },
+  { xp: 3450, icon: '', title: 'The Sun King', desc: 'Supreme absolute monarch presiding at the summit of Versailles and European diplomacy.' }
 ];
 
 const IGCSE_XP_STEPS = [0, 70, 150, 240, 340, 460, 590, 730, 880, 1040, 1210, 1390, 1570, 1750, 1950, 2150];
@@ -7258,20 +7258,20 @@ function getSunKingRankMedia() {
       art: { title: 'Peasant Family in an Interior (c. 1642, Musée du Louvre)', artist: 'Louis Le Nain (Oil on canvas)', desc: 'Celebrated French genre painting capturing quiet rural endurance amid heavy taille, salt-tax (gabelle), and tithe burdens during Louis XIV’s childhood.' } },
     { src: 'images/ranks/rank02_artisan.jpg',       shift: true, left: 16, pos: '0% 24%', sc: 1.15, desc: 'Independent artisan working within a Colbert-regulated urban guild or provincial craft.',
       art: { title: 'Le Noble Peintre (The Painter in His Studio, 1642, NGA)', artist: 'Abraham Bosse (Etching)', desc: 'Seventeenth-century Parisian studio etching depicting guild craftsmanship, apprentices, and noble patronage before Colbert’s state manufactures.' } },
-    { src: 'images/ranks/rank03_musketeer.jpg',     shift: true, left: 14, pos: '0% 28%', sc: 1.12, desc: 'Soldier of the royal Maison du Roi defending Bourbon authority on frontier campaigns.',
-      art: { title: 'Garde du Corps et Mousquetaire du Roi (17th-century Print)', artist: 'French Military Engraver (Etching)', desc: 'Shows mounted cavalry of the elite royal household guard (Maison du Roi), recruited largely from ambitious provincial nobility to serve at Court and on campaign.' } },
+    { src: 'images/ranks/rank03_musketeer.jpg',     shift: true, left: 14, pos: '0% 28%', sc: 1.12, desc: 'Soldier of the royal household guard defending Bourbon authority on frontier campaigns.',
+      art: { title: 'Garde du Corps et Mousquetaire du Roi (17th-century Print)', artist: 'French Military Engraver (Etching)', desc: 'Shows mounted cavalry of the elite royal household guard, recruited largely from ambitious provincial nobility to serve at Court and on campaign.' } },
     { src: 'images/ranks/rank04_bourgeois.jpg',     pos: 'center 26%', tx: 0,  ty: 0, sc: 1.04, desc: 'Bourgeois port merchant expanding French commerce under mercantilist tariffs and companies.',
       art: { title: 'Les Vierges Sages (The Wise Virgins, c. 1635, NGA)', artist: 'Abraham Bosse (Etching)', desc: 'Parisian domestic etching portraying an affluent urban household around the hearth, capturing the prosperous merchant and office-holding bourgeoisie.' } },
-    { src: 'images/ranks/rank05_fermier.jpg',       shift: true, left: 16, pos: '0% 28%', sc: 1.12, desc: 'Fermier général managing royal indirect tax farms, aides, and salt revenues.',
+    { src: 'images/ranks/rank05_fermier.jpg',       shift: true, left: 16, pos: '0% 28%', sc: 1.12, desc: 'General tax farmer managing royal indirect tax farms, excise duties, and salt revenues.',
       art: { title: 'Portrait of Samuel Bernard (1726, Château de Versailles)', artist: 'Hyacinthe Rigaud (Oil on canvas)', desc: 'Grand baroque portrait of Louis XIV’s wealthiest financier and tax-farm banker, whose vast credit sustained royal armies during the War of the Spanish Succession.' } },
-    { src: 'images/ranks/rank06_cure.jpg',          pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Parish curé upholding Catholic orthodoxy and parish loyalty across rural France.',
+    { src: 'images/ranks/rank06_cure.jpg',          pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Parish priest upholding Catholic orthodoxy and parish loyalty across rural France.',
       art: { title: 'Portrait of Saint Vincent de Paul (1581–1660, Musée Carnavalet)', artist: 'Anonymous 17th-century French School (Oil on canvas)', desc: 'Founder of the Congregation of the Mission and champion of parish charity, symbolising French Counter-Reformation Catholic reform.' } },
     { src: 'images/ranks/rank07_academie.jpg',      shift: true, left: 16, pos: '0% 24%', sc: 1.15, desc: 'Member of the Académie Française projecting royal gloire through letters and patronage.',
-      art: { title: 'Portrait of Charles Le Brun (Engraving after Largillière)', artist: 'After Nicolas de Largillière (Engraving)', desc: 'Louis XIV’s Premier Peintre du Roi and director of the Académie Royale, who orchestrated the visual propaganda of Versailles and the Hall of Mirrors.' } },
+      art: { title: 'Portrait of Charles Le Brun (Engraving after Largillière)', artist: 'After Nicolas de Largillière (Engraving)', desc: 'Louis XIV’s First Painter to the King and director of the Royal Academy, who orchestrated the visual propaganda of Versailles and the Hall of Mirrors.' } },
     { src: 'images/ranks/rank08_parlementaire.jpg', pos: 'center 24%', tx: 0,  ty: 0, sc: 1.04, desc: 'Robe magistrate registering royal edicts in the sovereign Parlements of the realm.',
       art: { title: 'Portrait of Mathieu Molé (17th-century, Château de Beauregard)', artist: 'French School (Oil on panel)', desc: 'First President of the Parlement of Paris in scarlet magistrate’s ermine, who defended parliamentary remonstrances during the Fronde before Louis XIV curbed their power in 1673.' } },
     { src: 'images/ranks/rank09_intendant.jpg',     shift: true, left: 14, pos: '0% 24%', sc: 1.14, desc: 'Direct royal commissioner enforcing taxation, justice, and grain policing in a généralité.',
-      art: { title: 'Portrait of Nicolas Fouquet (Château de Vaux-le-Vicomte)', artist: 'Charles Le Brun (Oil on canvas)', desc: 'Ambitious Surintendant des Finances whose lavish 1661 fête at Vaux-le-Vicomte triggered his dramatic arrest as Louis XIV replaced ministerial rivals with loyal commissioners.' } },
+      art: { title: 'Portrait of Nicolas Fouquet (Château de Vaux-le-Vicomte)', artist: 'Charles Le Brun (Oil on canvas)', desc: 'Ambitious Superintendent of Finances whose lavish 1661 fête at Vaux-le-Vicomte triggered his dramatic arrest as Louis XIV replaced ministerial rivals with loyal commissioners.' } },
     { src: 'images/ranks/rank10_envoy.jpg',         pos: 'center 24%', tx: 0,  ty: 0, sc: 1.05, desc: 'Royal envoy negotiating European settlements from the Pyrenees and Nijmegen to Utrecht.',
       art: { title: 'Portrait of Hugues de Lionne, Marquis de Fresnes (17th century)', artist: 'French Portrait Engraver (Engraving)', desc: 'Skilled Secretary of State for Foreign Affairs who engineered the Peace of the Pyrenees (1659) and Louis XIV’s early coalition diplomacy.' } },
     { src: 'images/ranks/rank11_duke.jpg',          pos: 'center 30%', tx: 0,  ty: 0, sc: 1.03, desc: 'Duke and Peer of France holding highest ceremonial precedence at the Court of Versailles.',
@@ -7280,12 +7280,12 @@ function getSunKingRankMedia() {
       art: { title: 'Portrait of Cardinal Jules Mazarin (1656, Met)', artist: 'Robert Nanteuil after Pierre Mignard (Engraving)', desc: 'Italian-born First Minister who outlasted the Fronde alongside Anne of Austria and schooled the young Louis XIV in statecraft until 1661.' } },
     { src: 'images/ranks/rank13_marshal.jpg',       pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Marshal of France commanding royal armies across Flanders, the Palatinate, and Spain.',
       art: { title: 'Henri de La Tour d’Auvergne, Vicomte de Turenne', artist: 'Antoine de Marcenay de Ghuy after Philippe de Champaigne (Etching)', desc: 'France’s foremost Marshal framed by military trophies; having defeated Condé in the Fronde, Turenne pioneered mobile logistics in Louis XIV’s early frontier wars.' } },
-    { src: 'images/ranks/rank14_controller.jpg',    shift: true, left: 14, pos: '0% 22%', sc: 1.14, desc: 'Contrôleur Général directing royal finance, mercantilist trade, and wartime credit.',
-      art: { title: 'Portrait of Jean-Baptiste Colbert (1666, Château de Versailles)', artist: 'Philippe de Champaigne (Oil on canvas)', desc: 'Holding royal state dispatches in austere black robes, Louis XIV’s Contrôleur Général rebuilt finances through mercantilism, chartered trading companies, and naval expansion.' } },
-    { src: 'images/ranks/rank15_minister.jpg',      pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Principal minister of the Conseil d’en haut shaping domestic governance and foreign strategy.',
-      art: { title: 'François-Michel Le Tellier, Marquis de Louvois', artist: 'Attributed to 17th-century French School (Oil on canvas)', desc: 'Formidable War Minister in the Conseil d’en haut whose standing army reforms, aggressive "Réunions", and fortification network shaped Europe’s Balance of Power.' } },
+    { src: 'images/ranks/rank14_controller.jpg',    shift: true, left: 14, pos: '0% 22%', sc: 1.14, desc: 'Controller-General directing royal finance, mercantilist trade, and wartime credit.',
+      art: { title: 'Portrait of Jean-Baptiste Colbert (1666, Château de Versailles)', artist: 'Philippe de Champaigne (Oil on canvas)', desc: 'Holding royal state dispatches in austere black robes, Louis XIV’s Controller-General rebuilt finances through mercantilism, chartered trading companies, and naval expansion.' } },
+    { src: 'images/ranks/rank15_minister.jpg',      pos: 'center 22%', tx: 0,  ty: 0, sc: 1.04, desc: 'Senior minister of the Conseil d’en haut shaping domestic governance and foreign strategy.',
+      art: { title: 'François-Michel Le Tellier, Marquis de Louvois', artist: 'Attributed to 17th-century French School (Oil on canvas)', desc: 'Formidable War Minister in the Conseil d’en haut whose standing army reforms, aggressive Reunions, and fortification network shaped Europe’s Balance of Power.' } },
     { src: 'images/ranks/rank16_sunking.jpg',       pos: 'center 20%', tx: 0,  ty: 0, sc: 1.04, desc: 'Supreme absolute monarch presiding at the summit of Versailles and European diplomacy.',
-      art: { title: 'Louis XIV as Apollo in the Ballet Royal de la Nuit (1653)', artist: 'Henri de Gissey (Pen, ink & gold-painted costume study)', desc: 'Fourteen-year-old Louis XIV depicted as the Rising Sun after the triumph over the Fronde, inaugurating the solar iconography of the Roi-Soleil.' } }
+      art: { title: 'Louis XIV as Apollo in the Ballet Royal de la Nuit (1653)', artist: 'Henri de Gissey (Pen, ink & gold-painted costume study)', desc: 'Fourteen-year-old Louis XIV depicted as the Rising Sun after the triumph over the Fronde, inaugurating the solar iconography of the Sun King.' } }
   ];
   const credits = (typeof APP_DATA !== 'undefined' && Array.isArray(APP_DATA.rankCredits)) ? APP_DATA.rankCredits : [];
   return base.map((item, i) => {
@@ -7849,38 +7849,48 @@ function linkifySunKingGlossaryInNotes(container) {
   const items = APP_DATA.glossaryItems || [];
   if (!container || !items.length) return;
   const entries = [];
+  const normKey = s => String(s || '').trim().toLowerCase().replace(/\u2019/g, "'");
   items.forEach(item => {
     if (!item.term) return;
     const raw = item.term.trim();
     const base = raw.replace(/\s*\([^)]*\)\s*/g, '').trim();
     const mPar = raw.match(/\(([^)]+)\)/);
-    const candidates = [raw];
+    const candidates = [];
+    if (Array.isArray(item.aliases)) {
+      item.aliases.forEach(a => { if (a && String(a).trim()) candidates.push(String(a).trim()); });
+    }
+    candidates.push(raw);
     if (base && base !== raw) candidates.push(base);
-    if (mPar && mPar[1] && mPar[1].length >= 6) candidates.push(mPar[1].trim());
+    if (mPar && mPar[1] && mPar[1].length >= 4) candidates.push(mPar[1].trim());
     candidates.forEach(c => {
-      if (c.length >= 6) entries.push({ phrase: c, id: item.id });
+      if (c.length >= 4) entries.push({ phrase: c, id: item.id });
     });
   });
   entries.sort((a, b) => b.phrase.length - a.phrase.length);
   if (!entries.length) return;
 
-  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp('\\b(' + entries.map(e => esc(e.phrase)).join('|') + ')\\b', 'gi');
+  const escPat = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/['\u2019]/g, "['\\u2019]");
   const phraseToId = {};
+  const uniquePatterns = [];
   entries.forEach(e => {
-    const k = e.phrase.toLowerCase();
-    if (!phraseToId[k]) phraseToId[k] = e.id;
+    const k = normKey(e.phrase);
+    if (!phraseToId[k]) {
+      phraseToId[k] = e.id;
+      uniquePatterns.push(escPat(e.phrase));
+    }
   });
+  const pattern = new RegExp('(' + uniquePatterns.join('|') + ')', 'gi');
+  const isLetter = ch => !!ch && /[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF0-9]/.test(ch);
 
-  const linkedIds = new Set();
-  container.querySelectorAll('p, li').forEach(block => {
-    if (block.closest('figcaption') || block.closest('.gww2-cta')) return;
+  const linkedKeys = new Set();
+  container.querySelectorAll('p, li, td, blockquote').forEach(block => {
+    if (block.closest('figcaption, .gww2-cta, .svg-diagram, .flow-box, h1, h2, h3, h4, h5, h6')) return;
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, null);
     const textNodes = [];
     let node;
     while ((node = walker.nextNode())) {
-      if (node.parentElement && node.parentElement.closest('a, button, .fsh-person-link, .fsh-vocab-link')) continue;
-      if (node.nodeValue && node.nodeValue.trim().length > 5) textNodes.push(node);
+      if (node.parentElement && node.parentElement.closest('a, button, h1, h2, h3, h4, h5, h6, figcaption, .gww2-cta, .svg-diagram, .flow-box, .fsh-person-link, .fsh-vocab-link, .fsh-ctx-link')) continue;
+      if (node.nodeValue && node.nodeValue.trim().length >= 4) textNodes.push(node);
     }
     textNodes.forEach(tn => {
       const text = tn.nodeValue;
@@ -7888,11 +7898,18 @@ function linkifySunKingGlossaryInNotes(container) {
       let match, lastIdx = 0, changed = false;
       const frag = document.createDocumentFragment();
       while ((match = pattern.exec(text)) !== null) {
-        const gid = phraseToId[match[0].toLowerCase()];
-        if (!gid || linkedIds.has(gid)) continue;
-        linkedIds.add(gid);
+        const start = match.index;
+        const end = start + match[0].length;
+        const prevCh = start > 0 ? text[start - 1] : '';
+        const nextCh = end < text.length ? text[end] : '';
+        if (isLetter(prevCh) || isLetter(nextCh)) continue;
+        const mk = normKey(match[0]);
+        const gid = phraseToId[mk];
+        const dedupeKey = (gid === 'SG06') ? (gid + ':' + mk) : gid;
+        if (!gid || linkedKeys.has(dedupeKey)) continue;
+        linkedKeys.add(dedupeKey);
         changed = true;
-        if (match.index > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+        if (start > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, start)));
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'fsh-vocab-link';
@@ -7900,7 +7917,7 @@ function linkifySunKingGlossaryInNotes(container) {
         btn.title = 'Click for Sun King 2F glossary explainer';
         btn.onclick = function() { openGlossaryModal(gid); };
         frag.appendChild(btn);
-        lastIdx = match.index + match[0].length;
+        lastIdx = end;
       }
       if (changed) {
         if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
