@@ -7416,42 +7416,35 @@ if (typeof checkGamificationMilestones === 'function') {
 
 /* 4. Versailles Bourbon Cobalt & Sun-Gold Chronometer Dial */
 ringSVG = function(pct, color) {
-  const safePct = Math.max(0, Math.min(100, Number(pct) || 0));
-  const r = 34.5, c = 2 * Math.PI * r;
-  const off = c - (safePct / 100) * c;
-  const deg = (safePct / 100) * 360;
-  const rimCol = color || '#e6c67a';
-
-  let ticks = '';
+  const safePct = Math.max(0, Math.min(100, Number(pct) || 0)), r = 23.0, c = 2 * Math.PI * r, off = c - (safePct / 100) * c, deg = (safePct / 100) * 360;
+  const rimCol = color || '#f2ce72';
+  const rom = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  let leaves = '', ticks = '', labs = '';
+  for (let i = 0; i < 16; i++) {
+    const a = (i * 22.5) * Math.PI / 180, al = (i * 22.5 - 7.5) * Math.PI / 180, ar = (i * 22.5 + 7.5) * Math.PI / 180;
+    const tx = (40 + 38.4 * Math.sin(a)).toFixed(2), ty = (40 - 38.4 * Math.cos(a)).toFixed(2);
+    const lx = (40 + 34.0 * Math.sin(al)).toFixed(2), ly = (40 - 34.0 * Math.cos(al)).toFixed(2);
+    const rx2 = (40 + 34.0 * Math.sin(ar)).toFixed(2), ry2 = (40 - 34.0 * Math.cos(ar)).toFixed(2);
+    leaves += `<path d="M ${lx} ${ly} Q ${tx} ${ty} ${rx2} ${ry2} Z" fill="#d7a846" stroke="#f8df94" stroke-width="0.55"/>`;
+  }
   for (let i = 0; i < 12; i++) {
     const a = (i * 30) * Math.PI / 180;
-    const isCard = (i % 3 === 0);
-    const r1 = isCard ? 30.8 : 32.2;
-    const r2 = 36.8;
-    const x1 = (40 + r1 * Math.sin(a)).toFixed(2);
-    const y1 = (40 - r1 * Math.cos(a)).toFixed(2);
-    const x2 = (40 + r2 * Math.sin(a)).toFixed(2);
-    const y2 = (40 - r2 * Math.cos(a)).toFixed(2);
-    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isCard ? '#e6c67a' : 'rgba(200,164,92,0.58)'}" stroke-width="${isCard ? '1.6' : '0.95'}" stroke-linecap="round"/>`;
+    ticks += `<line x1="${(40+32.0*Math.sin(a)).toFixed(2)}" y1="${(40-32.0*Math.cos(a)).toFixed(2)}" x2="${(40+33.4*Math.sin(a)).toFixed(2)}" y2="${(40-33.4*Math.cos(a)).toFixed(2)}" stroke="#14294d" stroke-width="1.0"/>`;
+    labs += `<text x="${(40+28.0*Math.sin(a)).toFixed(2)}" y="${(40-28.0*Math.cos(a)).toFixed(2)}" fill="#14294d" font-family="Georgia, serif" font-size="4.7" font-weight="700" text-anchor="middle" dominant-baseline="central">${rom[i]}</text>`;
   }
-
-  return `<div class="ring-wrap hc-clock-wrap" title="Versailles Chronometer Dial — ${safePct}%">
+  return `<div class="ring-wrap hc-clock-wrap" title="Galerie des Glaces Ormolu Dial — ${safePct}%">
     <svg viewBox="0 0 80 80" aria-hidden="true">
-      <circle cx="40" cy="40" r="38.5" fill="#09111f" stroke="#c8a45c" stroke-width="1.6"/>
-      <circle cx="40" cy="40" r="30.2" fill="#1c355e" stroke="#c8a45c" stroke-width="0.9"/>
-      <circle cx="40" cy="40" r="25.6" fill="#101d32" stroke="#e6c67a" stroke-width="0.9"/>
-      <circle cx="40" cy="40" r="20.4" fill="none" stroke="rgba(230,198,122,0.36)" stroke-width="0.7" stroke-dasharray="2 2"/>
-      ${ticks}
-      <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(200,164,92,0.18)" stroke-width="3.2"/>
-      <circle cx="40" cy="40" r="${r}" fill="none" stroke="${rimCol}" stroke-width="3.2" stroke-linecap="round"
-        stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 40 40)"/>
-      <g class="hc-hand" transform="rotate(${deg.toFixed(1)} 40 40)">
-        <line x1="40" y1="40" x2="40" y2="9" stroke="#e6c67a" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="40" cy="13.5" r="2.6" fill="#e6c67a" stroke="#0d192b" stroke-width="0.7"/>
-      </g>
-      <circle cx="40" cy="40" r="15.2" fill="#09111f" stroke="#c8a45c" stroke-width="1.25"/>
+      <circle cx="40" cy="40" r="35.6" fill="#9c6f1f" stroke="#f7dc8c" stroke-width="0.9"/>
+      <circle cx="40" cy="40" r="33.4" fill="#fbf5e6" stroke="#b6872d" stroke-width="1.3"/>
+      ${leaves}${ticks}${labs}
+      <circle cx="40" cy="40" r="22.8" fill="#17325c" stroke="#c89e46" stroke-width="1.2"/>
+      <circle cx="40" cy="40" r="19.5" fill="none" stroke="rgba(247,220,140,0.45)" stroke-width="0.7" stroke-dasharray="1.5 1.5"/>
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(200,158,70,0.22)" stroke-width="2.4"/>
+      <circle cx="40" cy="40" r="${r}" fill="none" stroke="${rimCol}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 40 40)"/>
+      <g class="hc-hand" transform="rotate(${deg.toFixed(1)} 40 40)"><path d="M40,9 L42.5,19 L40,22 L37.5,19 Z" fill="#14294d" stroke="#c89e46" stroke-width="0.4"/><line x1="40" y1="40" x2="40" y2="20" stroke="#c89e46" stroke-width="1.7"/></g>
+      <circle cx="40" cy="40" r="14.2" fill="#fbf5e6" stroke="#b6872d" stroke-width="1.3"/>
     </svg>
-    <div class="ring-val">${safePct}%</div>
+    <div class="ring-val" style="color:#14294d;">${safePct}%</div>
   </div>`;
 };
 
