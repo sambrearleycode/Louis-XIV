@@ -2487,6 +2487,7 @@ function renderNav() {
     { type:'progress', icon:'', label:'Progress, Timer & Trophies' },
     { type:'timeline', icon:'', label:'Master Timeline (1643–1715)' },
     { type:'sunkingmap', icon:'', label:'Sun King Europe Atlas (1643–1715)' },
+    { type:'breadth', icon:'', label:'Thematic Overview (1643–1715)' },
     { type:'historiography', icon:'', label:'A* Historiography Hub' },
     ...(Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? [{ type:'glossary', icon:'', label:'Glossary & Who\'s Who' }] : []),
     ...(Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? [{ type:'resources', icon:'', label:'Additional Resources & Log' }] : []),
@@ -2542,6 +2543,7 @@ function renderDashboard(ragOnly = 'ALL') {
         ${Array.isArray(APP_DATA.glossaryItems) && APP_DATA.glossaryItems.length ? `<button class="pill-btn osh-cta-glass" onclick="openView('glossary')"> Glossary &amp; Who's Who</button>` : ''}
         ${Array.isArray(APP_DATA.additionalResources) && APP_DATA.additionalResources.length ? `<button class="pill-btn osh-cta-glass" onclick="openView('resources')"> Additional Resources</button>` : ''}
         <button class="pill-btn osh-cta-glass" onclick="openView('sunkingmap')">Sun King Europe Atlas</button>
+        <button class="pill-btn osh-cta-glass" onclick="openView('breadth')">Thematic Overview</button>
         <button class="pill-btn osh-cta-glass" onclick="openView('exams')">Exam Skills &amp; Past Papers</button>
         ${APP_DATA.subtopics.some(s => s.quiz && s.quiz.length) ? `<button class="pill-btn osh-cta-glass" onclick="openView('arena')"> Play with Friends</button>` : ''}
         <button class="pill-btn fsh-print-cta" onclick="openPrintRevisionGuide()">Print Friendly Revision Guide</button>
@@ -3435,6 +3437,7 @@ function openView(type) {
   else if (type === 'progress') renderProgress();
   else if (type === 'timeline') renderTimeline();
   else if (type === 'sunkingmap') renderSunKingMap();
+  else if (type === 'breadth') renderBreadth();
   else if (type === 'historiography') renderHistoriography();
   else if (type === 'glossary') renderGlossary();
   else if (type === 'resources') renderResources();
@@ -3456,6 +3459,42 @@ function renderTimeline() {
     </div>`;
 }
 
+window.fshBreadthIdx = 0;
+function setBreadthMatrix(idx) { window.fshBreadthIdx = idx; renderBreadth(); }
+function renderBreadth() {
+  document.getElementById('crumb').textContent = 'Thematic Overview (1643–1715)';
+  const mats = APP_DATA.breadthMatrices || [];
+  if (!mats.length) { document.getElementById('app').innerHTML = '<div class="prose-card">Thematic overview loading...</div>'; return; }
+  if (window.fshBreadthIdx >= mats.length) window.fshBreadthIdx = 0;
+  const cur = mats[window.fshBreadthIdx];
+  const tabs = mats.map((m, i) => `<button class="ps-type-btn ${i===window.fshBreadthIdx?'active':''}" onclick="setBreadthMatrix(${i})">${m.theme}</button>`).join('');
+  const rows = (cur.eras || []).map(er => {
+    const tps = Array.isArray(er.keyTurningPoints) ? '<ul style="margin:0;padding-left:16px;">' + er.keyTurningPoints.map(tp => `<li>${tp}</li>`).join('') + '</ul>' : (er.keyTurningPoints || '');
+    return `<tr>
+      <td><strong>${er.period}</strong></td>
+      <td>${er.summary || er.royalAuthority || er.federalRole || ''}</td>
+      <td>${tps}</td>
+      <td>${er.changeVsContinuity || ''}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('app').innerHTML = `
+    <div class="prose-card" id="ttsTarget">
+      <span class="badge" style="margin-bottom:6px;">AQA 7042/2F &middot; 72-Year Depth Synthesis</span>
+      <h1 style="margin:0 0 6px;font-size:1.5em;">Thematic Overview (1643–1715)</h1>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:13.5px;">Trace <strong>thematic change, continuity, and turning points</strong> across periods to build A* Section A &amp; Section B arguments.</p>
+      <div class="ps-type-bar" style="margin-bottom:14px;">${tabs}</div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:16px;">
+        <strong>Exam Essay &amp; Source Focus:</strong> ${cur.questionFocus}
+      </div>
+      <div style="overflow-x:auto;margin-bottom:16px;">
+        <table>
+          <thead><tr><th>Era / Phase</th><th>${cur.col2Title || 'Key Developments & Policy'}</th><th>Key Turning Points</th><th>Change vs. Continuity</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="fsh-sig-box"><strong>A* Thematic Exam Verdict:</strong> ${cur.examVerdict}</div>
+    </div>`;
+}
 function renderHistoriography() {
   document.getElementById('crumb').textContent = 'A* Historiography Hub';
   document.getElementById('app').innerHTML = `
